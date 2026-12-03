@@ -45,6 +45,14 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.virtual_machine_scale_set_extensions : (
+        (length(v.name) > 0) && (!strcontains(v.name, "/"))
+      )
+    ])
+    error_message = "all of: must not be empty; must not contain any of: /"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.virtual_machine_scale_set_extensions : (
         length(v.publisher) > 0
       )
     ])
@@ -82,6 +90,6 @@ EOT
     ])
     error_message = "must be valid JSON"
   }
-  # Note: 7 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  # Note: 6 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
