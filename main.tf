@@ -26,5 +26,15 @@ resource "azurerm_virtual_machine_scale_set_extension" "virtual_machine_scale_se
       source_vault_id = protected_settings_from_key_vault.value.source_vault_id
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 

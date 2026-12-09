@@ -13,13 +13,18 @@ Optional:
     - failure_suppression_enabled
     - force_update_tag
     - protected_settings
-    - protected_settings_key_vault_id (alternative to protected_settings - read from Key Vault instead)
-    - protected_settings_key_vault_secret_name (alternative to protected_settings - read from Key Vault instead)
+    - protected_settings_key_vault_id (with protected_settings_key_vault_secret_name, reads protected_settings from Key Vault instead)
+    - protected_settings_key_vault_secret_name (with protected_settings_key_vault_id, reads protected_settings from Key Vault instead)
     - provision_after_extensions
     - settings
     - protected_settings_from_key_vault (block):
         - secret_url (required)
         - source_vault_id (required)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -40,6 +45,12 @@ EOT
     protected_settings_from_key_vault = optional(object({
       secret_url      = string
       source_vault_id = string
+    }))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
     }))
   }))
   validation {
